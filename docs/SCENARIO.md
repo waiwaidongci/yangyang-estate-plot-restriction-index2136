@@ -20,3 +20,14 @@
 | 14 | `restore-plot-map` | `version`、`restored_from` |
 | 15 | `route-cemetery-access` | `outcome`、`match_ids` |
 | 16 | `review-observation` | `verdict`、`ordinal` |
+
+放行暴露评估可对已有案例单独调用：
+
+```sh
+python3 -m service --db state/demo.sqlite3 assess-release-exposure --json '{}'
+python3 -m service --db state/demo.sqlite3 release-exposure-report --json '{}'
+```
+
+返回 `exposure_rate`、`upper_bound_95`、`plots`、`batches`、`assessment_id` 等字段。
+之后切版或新增撤回记录，`release-exposure-report` 的 `stale` 变为 `true`，
+以旧 `assessment_id` 重跑 `assess-release-exposure` 返回 409 `assessment_stale`。

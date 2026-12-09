@@ -26,14 +26,8 @@ def live_search(db, data, version=None):
     current = journal.current(db) if version is None else version
     watermark = withdrawals.sequence(db)
     seen = postings.retrieve(db, current, semantics.terms(prepared))
-    full, _ = withdrawals.overlay(seen, {})
-    visible, held = withdrawals.overlay(seen, withdrawals.active(db, watermark))
-    result = semantics.evaluate(visible, prepared)
-    if held:
-        reference = semantics.evaluate(full, prepared)
-        if reference['outcome'] != result['outcome'] or reference['match_ids'] != result['match_ids']:
-            result['outcome'] = 'evidence_withheld'
-    return {'version': current, 'incident_sequence': watermark, **result, 'withheld': held}
+    result = semantics.evaluate_with_overlay(seen, withdrawals.active(db, watermark), prepared)
+    return {'version': current, 'incident_sequence': watermark, **result}
 
 
 def sign(result):

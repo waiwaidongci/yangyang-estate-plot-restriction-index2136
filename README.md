@@ -43,6 +43,7 @@ service/             业务服务包
   snapshot_report.py  备份完整性、摘要与表行数
   domain/           持久化业务状态、约束和计算
     decisions.py       Capture the operator's observed result and safely replay current evidence.
+    exposure.py        Estimate how many signed field releases flip under current evidence.
     journal.py         Prepare evidence packets and append immutable publication events.
     postings.py        Build structured posting keys incrementally from admitted evidence mutations.
     semantics.py       Check topological access effects of cemetery work boundaries on route segments.

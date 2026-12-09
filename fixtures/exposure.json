@@ -1,0 +1,874 @@
+[
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "exposure-first",
+      "source": "Cemetery survey V1",
+      "entries": [
+        {
+          "id": "plot-00-area",
+          "plot": "plot-00",
+          "mode": "restricted",
+          "order": "Cemetery work order",
+          "polygon": [
+            [
+              1,
+              1
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        },
+        {
+          "id": "plot-00-lane",
+          "plot": "plot-00",
+          "mode": "corridor",
+          "corrects": "plot-00-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        {
+          "id": "plot-01-area",
+          "plot": "plot-01",
+          "mode": "restricted",
+          "order": "Cemetery work order",
+          "polygon": [
+            [
+              1,
+              1
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        },
+        {
+          "id": "plot-01-lane",
+          "plot": "plot-01",
+          "mode": "corridor",
+          "corrects": "plot-01-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        {
+          "id": "plot-02-area",
+          "plot": "plot-02",
+          "mode": "restricted",
+          "order": "Cemetery work order",
+          "polygon": [
+            [
+              1,
+              1
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        },
+        {
+          "id": "plot-02-lane",
+          "plot": "plot-02",
+          "mode": "corridor",
+          "corrects": "plot-02-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        {
+          "id": "plot-03-area",
+          "plot": "plot-03",
+          "mode": "restricted",
+          "order": "Cemetery work order",
+          "polygon": [
+            [
+              1,
+              1
+            ],
+            [
+              25,
+              1
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        },
+        {
+          "id": "plot-03-lane",
+          "plot": "plot-03",
+          "mode": "corridor",
+          "corrects": "plot-03-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "packet": "exposure-first",
+      "accepted": 8,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {
+      "packet": "exposure-first",
+      "expected_version": 0
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-00",
+      "route": [
+        [
+          6,
+          8
+        ],
+        [
+          20,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-00-c0",
+      "query": {
+        "plot": "plot-00",
+        "route": [
+          [
+            6,
+            8
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-00-c0",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-00",
+      "route": [
+        [
+          6,
+          10
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-00-c1",
+      "query": {
+        "plot": "plot-00",
+        "route": [
+          [
+            6,
+            10
+          ],
+          [
+            20,
+            10
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-00-c1",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-00",
+      "route": [
+        [
+          6,
+          12
+        ],
+        [
+          20,
+          12
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-00-c2",
+      "query": {
+        "plot": "plot-00",
+        "route": [
+          [
+            6,
+            12
+          ],
+          [
+            20,
+            12
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-00-c2",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-01",
+      "route": [
+        [
+          6,
+          8
+        ],
+        [
+          20,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-01-c0",
+      "query": {
+        "plot": "plot-01",
+        "route": [
+          [
+            6,
+            8
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-01-c0",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-01",
+      "route": [
+        [
+          6,
+          10
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-01-c1",
+      "query": {
+        "plot": "plot-01",
+        "route": [
+          [
+            6,
+            10
+          ],
+          [
+            20,
+            10
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-01-c1",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-01",
+      "route": [
+        [
+          6,
+          12
+        ],
+        [
+          20,
+          12
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-01-c2",
+      "query": {
+        "plot": "plot-01",
+        "route": [
+          [
+            6,
+            12
+          ],
+          [
+            20,
+            12
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-01-c2",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-02",
+      "route": [
+        [
+          6,
+          8
+        ],
+        [
+          20,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-02-c0",
+      "query": {
+        "plot": "plot-02",
+        "route": [
+          [
+            6,
+            8
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-02-c0",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-02",
+      "route": [
+        [
+          6,
+          10
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-02-c1",
+      "query": {
+        "plot": "plot-02",
+        "route": [
+          [
+            6,
+            10
+          ],
+          [
+            20,
+            10
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-02-c1",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-02",
+      "route": [
+        [
+          6,
+          12
+        ],
+        [
+          20,
+          12
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-02-c2",
+      "query": {
+        "plot": "plot-02",
+        "route": [
+          [
+            6,
+            12
+          ],
+          [
+            20,
+            12
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-02-c2",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-03",
+      "route": [
+        [
+          6,
+          8
+        ],
+        [
+          20,
+          8
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-03-c0",
+      "query": {
+        "plot": "plot-03",
+        "route": [
+          [
+            6,
+            8
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-03-c0",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-03",
+      "route": [
+        [
+          6,
+          10
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-03-c1",
+      "query": {
+        "plot": "plot-03",
+        "route": [
+          [
+            6,
+            10
+          ],
+          [
+            20,
+            10
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-03-c1",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "route-cemetery-access",
+    "data": {
+      "plot": "plot-03",
+      "route": [
+        [
+          6,
+          12
+        ],
+        [
+          20,
+          12
+        ]
+      ]
+    },
+    "expect": {
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "capture-field-route",
+    "data": {
+      "case": "plot-03-c2",
+      "query": {
+        "plot": "plot-03",
+        "route": [
+          [
+            6,
+            12
+          ],
+          [
+            20,
+            12
+          ]
+        ]
+      }
+    },
+    "expect": {
+      "case": "plot-03-c2",
+      "created": true,
+      "outcome": "field_route_clear"
+    }
+  },
+  {
+    "action": "stage-plot-survey",
+    "data": {
+      "packet": "exposure-amended",
+      "source": "Cemetery survey V2",
+      "entries": [
+        {
+          "id": "plot-00-lane",
+          "plot": "plot-00",
+          "mode": "closed",
+          "corrects": "plot-00-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        {
+          "id": "plot-01-lane",
+          "plot": "plot-01",
+          "mode": "closed",
+          "corrects": "plot-01-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        {
+          "id": "plot-02-lane",
+          "plot": "plot-02",
+          "mode": "closed",
+          "corrects": "plot-02-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        },
+        {
+          "id": "plot-03-lane",
+          "plot": "plot-03",
+          "mode": "closed",
+          "corrects": "plot-03-area",
+          "order": "Crew access lane",
+          "polygon": [
+            [
+              4,
+              6
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              18
+            ],
+            [
+              4,
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "packet": "exposure-amended",
+      "accepted": 4,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "publish-plot-map",
+    "data": {
+      "packet": "exposure-amended",
+      "expected_version": 1
+    },
+    "expect": {
+      "version": 2
+    }
+  },
+  {
+    "action": "assess-release-exposure",
+    "data": {
+      "batch_size": 5
+    },
+    "expect": {
+      "released_cases": 12,
+      "flipped_cases": 12,
+      "exposure_rate": 1.0,
+      "upper_bound_95": 1.0
+    }
+  }
+]

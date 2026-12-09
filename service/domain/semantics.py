@@ -119,55 +119,100 @@ def inside_entirely(ring, trail):
 
 
 def evaluate(hits, value):
-    corridors = defaultdict(list)
-    survey = {}
-    successors = defaultdict(list)
-    for hit, warnings in hits:
-        row = hit.content
-        survey[hit.id] = (hit, warnings)
-        if row['mode'] == 'corridor':
-            corridors[row['corrects']].append((hit, warnings))
-        elif row['corrects']:
-            successors[row['corrects']].append(hit.id)
-    missing = sorted(key for key in successors.keys() | corridors.keys() if key not in survey)
-    forks = sorted(key for key, nodes in successors.items() if len(nodes) > 1)
-    cycles = []
-    for start in sorted(successors):
-        current, visited = start, {start}
-        while len(successors.get(current, ())) == 1:
-            current = successors[current][0]
-            if current in visited:
-                cycles.append(start)
-                break
-            visited.add(current)
-    trails = list(zip(value['route'], value['route'][1:]))
-    obstructed = []
-    for identifier, (hit, alerts) in survey.items():
-        row = hit.content
-        if row['mode'] == 'corridor' or identifier in successors:
-            continue
-        ring = row['polygon']
-        segments, exempt = [], []
-        for index, segment in enumerate(trails, 1):
-            if not segment_affects(ring, segment):
+    """Evaluate one prepared route against the already retrieved evidence."""
+    return PlotModel(value['plot'], hits).evaluate(value['route'])
+
+
+class PlotModel:
+    """Query-independent structure of one plot's visible evidence.
+
+    Building the model once lets many routes for the same plot be replayed
+    without rebuilding the correction graph or regrouping evidence.  The
+    public :func:`evaluate` helper is exactly ``PlotModel(...).evaluate(...)``,
+    so live search and population replay share one implementation.
+    """
+
+    __slots__ = ('plot', 'survey', 'corridors', 'successors', 'missing',
+                 'forks', 'cycles', 'obstructions', 'has_evidence')
+
+    def __init__(self, plot, hits):
+        self.plot = plot
+        self.survey = {}
+        self.corridors = defaultdict(list)
+        self.successors = defaultdict(list)
+        for hit, warnings in hits:
+            row = hit.content
+            self.survey[hit.id] = (hit, warnings)
+            if row['mode'] == 'corridor':
+                self.corridors[row['corrects']].append((hit, warnings))
+            elif row['corrects']:
+                self.successors[row['corrects']].append(hit.id)
+        self.missing = sorted(key for key in self.successors.keys() | self.corridors.keys()
+                              if key not in self.survey)
+        self.forks = sorted(key for key, nodes in self.successors.items() if len(nodes) > 1)
+        self.cycles = []
+        for start in sorted(self.successors):
+            current, visited = start, {start}
+            while len(self.successors.get(current, ())) == 1:
+                current = self.successors[current][0]
+                if current in visited:
+                    self.cycles.append(start)
+                    break
+                visited.add(current)
+        self.obstructions = []
+        for identifier, (hit, warnings) in self.survey.items():
+            row = hit.content
+            if row['mode'] == 'corridor' or identifier in self.successors:
                 continue
-            windows = corridors.get(identifier, [])
-            if row['mode'] == 'restricted' and any(not warnings and inside_entirely(window.content['polygon'], segment)
-                                                    for window, warnings in windows):
-                exempt.append(index)
-            else:
-                segments.append(index)
-        if segments or exempt:
-            obstructed.append(dict(hit.evidence(), affected_segments=segments, corridor_segments=exempt, warnings=alerts))
-    if missing or forks or cycles:
-        outcome = 'topology_review_required'
-    elif any(row['affected_segments'] for row in obstructed):
-        outcome = 'route_intersects_work_bounds'
-    elif not survey:
-        outcome = 'plot_unpublished'
-    elif any(row['warnings'] for row in obstructed):
-        outcome = 'survey_review_required'
-    else:
-        outcome = CONFIRMED
-    return {'outcome': outcome, 'matches': obstructed, 'match_ids': [row['id'] for row in obstructed],
-            'plot': value['plot'], 'topology': {'missing_predecessors': missing, 'forked': forks, 'cycles': cycles}}
+            self.obstructions.append((identifier, hit, row, warnings))
+        self.has_evidence = bool(self.survey)
+
+    def evaluate(self, route):
+        trails = list(zip(route, route[1:]))
+        obstructed = []
+        for identifier, hit, row, warnings in self.obstructions:
+            ring = row['polygon']
+            segments, exempt = [], []
+            for index, segment in enumerate(trails, 1):
+                if not segment_affects(ring, segment):
+                    continue
+                windows = self.corridors.get(identifier, [])
+                if row['mode'] == 'restricted' and any(
+                        not window_warnings and inside_entirely(window.content['polygon'], segment)
+                        for window, window_warnings in windows):
+                    exempt.append(index)
+                else:
+                    segments.append(index)
+            if segments or exempt:
+                obstructed.append(dict(hit.evidence(), affected_segments=segments,
+                                       corridor_segments=exempt, warnings=warnings))
+        if self.missing or self.forks or self.cycles:
+            outcome = 'topology_review_required'
+        elif any(item['affected_segments'] for item in obstructed):
+            outcome = 'route_intersects_work_bounds'
+        elif not self.has_evidence:
+            outcome = 'plot_unpublished'
+        elif any(item['warnings'] for item in obstructed):
+            outcome = 'survey_review_required'
+        else:
+            outcome = CONFIRMED
+        return {'outcome': outcome, 'matches': obstructed, 'match_ids': [item['id'] for item in obstructed],
+                'plot': self.plot, 'topology': {'missing_predecessors': self.missing,
+                                                'forked': self.forks, 'cycles': self.cycles}}
+
+
+def evaluate_with_overlay(hits, incidents, prepared):
+    """Evaluate a route with the current corrective overlay applied.
+
+    This is the single implementation used by live search and by release
+    exposure replay, so a signed result and its replay cannot drift apart.
+    """
+    from . import withdrawals
+    visible, held = withdrawals.overlay(hits, incidents)
+    result = PlotModel(prepared['plot'], visible).evaluate(prepared['route'])
+    if held:
+        full, _ = withdrawals.overlay(hits, {})
+        reference = PlotModel(prepared['plot'], full).evaluate(prepared['route'])
+        if reference['outcome'] != result['outcome'] or reference['match_ids'] != result['match_ids']:
+            result['outcome'] = 'evidence_withheld'
+    return dict(result, withheld=held)
